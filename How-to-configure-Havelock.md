@@ -89,6 +89,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     ...
 }
 ```
+If CSRF protection is turned on, default token repository is used and there is no way to change repository for `public` endpoints (so far as we do not see reason to do it but it means that some do not exist). If you want to change it, let us know.
 
 #### CORS ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
 Havelock by default do not apply CORS on `public` endpoints. If you want it, set `cors` on to true:  
