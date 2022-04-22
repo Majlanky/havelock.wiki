@@ -1,1 +1,110 @@
-TODO
+## Basics ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
+Havelock respects the idea that not everything on a class path must be used. Nevertheless adding Havelock on you class path is the first thing. Maven:  
+```xml
+<dependency>
+   <groupId>com.groocraft</groupId>
+   <artifactId>havelock</artifactId>
+  <version>${version}</version>
+</dependency>
+```
+or Gradle:
+```
+implementation "com.groocraft:havelock:${version}"
+```
+The other thing is to use @EnableHavelock annotation. The annotation turns on the Havelock web security configuration and makes a configuration of Havelock possible. You can use the annotation on your web security configuration class for example like this:  
+```java
+@Configuration
+@EnableWebSecurity
+@EnableHavelock
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+    ...
+}
+```
+or you can use it on Application class directly if you security is without configuration:  
+```java
+
+@SpringBootApplication
+@EnableHavelock
+public class BusinessApplication {
+    ...
+}
+```
+
+## Exposure of SpringDoc endpoints ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
+
+[SpringDoc](https://springdoc.org/) is IMHO the best library for documenting of Spring Boot based REST API. It works out of the box it is very intuitive without any unwanted surprises. It is reason why we add support for it in Havelock (if you are using SpringFox and you want to move from it, there is [tutorial](https://springdoc.org/#migrating-from-springfox)).
+
+Anyway If you want to expose Swagger UI and api docs all you need to do is set `exposeSpringDoc` to true:  
+```java
+@Configuration
+@EnableWebSecurity
+@EnableHavelock(exposeSpringDoc = true)
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+    ...
+}
+```
+
+## Exposure of @Public endpoints ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
+
+Exposure it self is easily done by marking method of controller that handles an endpoint by @Public annotation:
+```java
+@Controller
+public class Controller {
+
+    @Public
+    @GetMapping("/get/test")
+    public String get() {
+        return "test";
+    }
+}
+```
+If all endpoints of a controller should be present, @Public annotation can be used on a controller also:
+```java
+@Controller
+@Public
+public class Controller {
+
+    @GetMapping("/get/test")
+    public String get() {
+        return "test";
+    }
+
+    @GetMapping("/get/test2")
+    public String get2() {
+        return "test2";
+    }
+}
+```
+### Security of public endpoints
+Nevertheless we still talking about an API that can be exposed in the internet and we want secure it a little. For example we want to still protect it from CSRF or provide CORS. 
+
+#### CSRF ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
+Havelock has CSRF protection **turned on** for public endpoints. It means you still get 403 when you hit *public* endpoint without CSRF_TOKEN. If you do not want to have CSRF protection on your `public` endpoints `csrf` must be set on false:  
+```java
+@Configuration
+@EnableWebSecurity
+@EnableHavelock(csrf = false)
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+    ...
+}
+```
+
+#### CORS ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
+Havelock by default do not apply CORS on `public` endpoints. If you want it, set `cors` on to true:  
+```java
+@Configuration
+@EnableWebSecurity
+@EnableHavelock(cors = true)
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+    ...
+}
+```
+If there is a CorsConfigurationSource bean present, it is used for `public` endpoint too. If there is more CorsConfigurationSource beans, you **must** specify which one will be used for `public` endpoints:  
+```java
+@Configuration
+@EnableWebSecurity
+@EnableHavelock(cors = true, corsConfigurationSource = "nameOfTheWantedBean")
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+    ...
+}
+```
