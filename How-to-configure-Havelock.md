@@ -29,6 +29,7 @@ public class BusinessApplication {
     ...
 }
 ```
+By the way @Public annotation inherits swagger @SerucityRequirements which means all security items are removed for the annotated endpoint which makes SpringDoc settings and documentation easier and centralized as you can add global security requirement for all and Havelock remove it for `public` endpoints.
 
 ## Exposure of SpringDoc endpoints ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
 
