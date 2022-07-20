@@ -31,6 +31,12 @@ public class BusinessApplication {
 ```
 By the way @Public annotation inherits swagger @SerucityRequirements which means all security items are removed for the annotated endpoint which makes SpringDoc settings and documentation easier and centralized as you can add global security requirement for all and Havelock remove it for `public` endpoints.
 
+## Support of SecurityFilterChain ![](https://img.shields.io/badge/from%20version-v1.2.0-green)
+If you want to use SecurityFilterChain instead of WebSecurityConfigurerAdapter you need to tell this to Havelock explicitly by:
+```java
+@EnableHavelock(useSecurityFilter = true)
+```
+
 ## Exposure of SpringDoc endpoints ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
 
 [SpringDoc](https://springdoc.org/) is IMHO the best library for documenting of Spring Boot based REST API. It works out of the box it is very intuitive without any unwanted surprises. It is reason why we add support for it in Havelock (if you are using SpringFox and you want to move from it, there is [tutorial](https://springdoc.org/#migrating-from-springfox)).
