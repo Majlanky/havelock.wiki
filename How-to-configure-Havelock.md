@@ -50,6 +50,18 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     ...
 }
 ```
+## Exposure of public paths Actuator endpoint ![](https://img.shields.io/badge/from%20version-v1.3.0-green)
+The following configuration works the same for both WebSecurityConfigurerAdapter and SecurityChain solution. By default Havelock do not provide the endpoint which provides list of all public paths or ant patterns to be more precise. If you want the endpoint `actuator/publicpaths` you need to 
+change @EnableHavelock annotation attribute. 
+```java
+@Configuration
+@EnableWebSecurity
+@EnableHavelock(publicPathsEndpoint = true)
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+    ...
+}
+```
+Note that it is actuator endpoint which still respect Actuator configuration so you can hide endpoint there etc.
 
 ## Exposure of @Public endpoints ![](https://img.shields.io/badge/from%20version-v1.0.0-green)
 
