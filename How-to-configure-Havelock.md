@@ -128,3 +128,17 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     ...
 }
 ```
+
+#### Adding custom behaviour ![](https://img.shields.io/badge/from%20version-v1.4.0-green)
+Havelock provides basic setting like [CORS](#cors) or [CSRF](#csrf) except the basic feature. As always in development there are situation you need something extra. For example you want to have mixed endpoint. It can be accessed publicly for some small scope of information but if the endpoint is accessed with acceptable identity it provides more that the basic info. Problem is that `permitAll` without authorization setting do not parse token or similar hence no Authentication is in the security context. Solution is to provide bean of `HavelockPublicChainCustomizer` interface which can extend setting of public endpoint security chain. In the following example we add resource server setting so @Public endpoints will be parsing JWT token if present:
+```java
+@Bean
+public HavelockPublicChainCustomizer havelockPublicChainCustomizer() {
+    return http ->
+        http.oauth2ResourceServer()
+            .sessionManagement(c -> c
+                .sessionAuthenticationStrategy(new NullAuthenticatedSessionStrategy())
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+}
+```
+Notice that there is no mention of cors not csrf and other setting because it was alredy done in Havelock it self. For better understanding check javadoc of `HavelockPublicChainCustomizer` interface
