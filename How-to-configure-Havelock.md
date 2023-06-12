@@ -33,6 +33,7 @@ public class BusinessApplication {
 By the way @Public annotation inherits swagger @SerucityRequirements which means all security items are removed for the annotated endpoint which makes SpringDoc settings and documentation easier and centralized as you can add global security requirement for all and Havelock remove it for `public` endpoints.
 
 ## Support of SecurityFilterChain ![](https://img.shields.io/badge/from%20version-v1.2.0-green)
+WARNING: The following is removed from version 2.0.0, security filters are used by default!
 If you want to use SecurityFilterChain instead of WebSecurityConfigurerAdapter you need to tell this to Havelock explicitly by:
 ```java
 @EnableHavelock(useSecurityFilter = true)
