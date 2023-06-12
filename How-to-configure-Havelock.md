@@ -11,7 +11,8 @@ or Gradle:
 ```
 implementation "com.groocraft:havelock:${version}"
 ```
-The other thing is to use @EnableHavelock annotation. The annotation turns on the Havelock web security configuration and makes a configuration of Havelock possible. You can use the annotation on your web security configuration class for example like this:  
+The other thing is to use @EnableHavelock annotation. The annotation turns on the Havelock web security configuration and makes a configuration of Havelock possible. You can use the annotation on your web security configuration class for example like this: 
+WARNING: WebSecurityConfigurerAdapter is removed from Spring, hence removed from Havelock from version 2.0.0
 ```java
 @Configuration
 @EnableWebSecurity
